@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>J&J Airlines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+   <header class="site-header">
+    <div class="topbar">
+        <div class="brand">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21 16c0 .6-.4 1-1 1H9l-1.5 2H5l1-2H3l1-2h3.5l1.5-3H6l1-2h3.5L13 6h2l-1 2h4l-1 2h-4l-1.5 3H20c.6 0 1 .4 1 1Z"/></svg>
+            <span>J&J Airlines</span>
+        </div>
+        <ul class="nav-links">
+            <li><button class="ghost small" id="navHome" aria-label="Home">🏠 Home</button></li>
+            <li><button class="ghost small" id="navFlights" aria-label="Flights">✈️ Flights</button></li>
+            <li><button class="primary small" id="navBook">Book Now</button></li>
+        </ul>
+    </div>
+</header>
+        
+    <main>
+        <nav class="steps inline-steps">
+            <button class="step-btn active" data-target="home"> Select Flight</button>
+            <button class="step-btn" data-target="flights" disabled>Basic Info</button>
+            <button class="step-btn" data-target="passengers" disabled>Mailing Info</button>
+            <button class="step-btn" data-target="summary" disabled>Summary</button>
+        </nav>
+
+        <!-- Home / Booking Details -->
+        <section id="home" class="view visible">
+            <div class="hero">
+                <p>Discover the world with comfort and value. Book a flight in seconds.</p>
+                <button id="bookFlightBtn" class="primary">Book A Flight</button>
+            </div>
+            <form id="bookingForm" class="card hidden" novalidate>
+                <h2>Booking Details</h2>
+                <div class="grid">
+                    <label>
+                        From
+                        <input id="fromInput" name="from" placeholder="e.g. MNL" required>
+                    </label>
+                    <label>
+                        To
+                        <input id="toInput" name="to" placeholder="e.g. CEB" required>
+                    </label>
+                    <label>
+                        Trip Type
+                        <select id="tripType" name="tripType" required>
+                            <option value="round">Round Trip</option>
+                            <option value="oneway">One Way</option>
+                        </select>
+                    </label>
+                    <label>
+                        Depart Date
+                        <input id="departDate" name="departDate" type="date" required>
+                    </label>
+                    <label id="returnDateWrap">
+                        Return Date
+                        <input id="returnDate" name="returnDate" type="date">
+                    </label>
+                    <label>
+                        Passengers
+                        <input id="passengersInput" name="passengers" type="number" min="1" max="9" value="1" required>
+                    </label>
+                </div>
+                <div class="actions">
+                    <button id="searchFlightsBtn" type="submit" class="primary">Search Flights</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Flights -->
+        <section id="flights" class="view">
+            <h2>Available Flights</h2>
+            <div id="flightsContainer" class="list"></div>
+            <div class="actions">
+                <button id="backToHome" class="ghost">Back</button>
+            </div>
+        </section>
+
+        <!-- Passengers -->
+        <section id="passengers" class="view">
+            <h2>Passenger Information</h2>
+            <form id="passengerForm" class="card" novalidate>
+                <!-- Passenger fields will be dynamically inserted here -->
+            </form>
+            <div class="actions">
+                <button id="backToFlights" class="ghost">Back</button>
+                <button id="toSummary" class="primary">Continue</button>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="view">
+            <h2>Summary</h2>
+            <div id="summaryContent" class="card"></div>
+            <div class="actions">
+                <button id="backToPassengers" class="ghost">Back</button>
+                <button id="bookNow" class="primary">Book Now</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">© <span id="year"></span> J&J Airlines</footer>
+
+    <!-- Modal / Toast -->
+    <div id="modalOverlay" class="modal-overlay hidden"></div>
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-live="assertive">
+        <div class="modal-card">
+            <div id="modalIcon" class="modal-icon">!</div>
+            <div id="modalMessage" class="modal-message">Message</div>
+            <div class="actions">
+                <button id="modalClose" class="primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+<body>
+  
+
+
+
+
+
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
